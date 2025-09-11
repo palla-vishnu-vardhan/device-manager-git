@@ -1,0 +1,69 @@
+[
+    {
+        "section": "welcome",
+        "label": "Configure",
+        "key": "configure",
+        "subtitle": "Setup the baseline configurations to operate the platform",
+        "icon": "fas fa-cog",
+        "children": [
+            {
+                "label": "LAN Configuration",
+                "key": "lanConfiguration",
+                "desc": "Create and manage device templates.",
+                "icon": "fa-network-wired",
+                "route": "p/lanConfiguration"
+            },
+            {
+                "label": "Wifi Configuration",
+                "key": "wifiConfiguration",
+                "desc": "Define global parameters and defaults.",
+                "icon": "fa-wifi",
+                "route": "p/work-in-progress"
+            },
+            {
+                "key": "manageSources",
+                "label": "Manage Sources",
+                "desc": "Configure working hours and shift patterns.",
+                "icon": "fa-inbox",
+                "route": "p/manageSources"
+            },
+            {
+                "label": "Manage Targets",
+                "key": "manageTargets",
+                "desc": "Units of measurement mapping and symbols.",
+                "icon": "fa-upload",
+                "route": "p/work-in-progress"
+            }
+        ]
+    },
+    {
+        "section": "access",
+        "label": "View",
+        "key": "view",
+        "icon": "fas fa-eye",
+        "subtitle": "Access starts with the user. Manage users, roles and groups.",
+        "children": [
+            {
+                "label": "Data Status",
+                "key": "dataStatus",
+                "desc": "Define global parameters and defaults.",
+                "icon": "fa-arrow-down-short-wide",
+                "route": "p/work-in-progress"
+            },
+            {
+                "label": "Health",
+                "key": "health",
+                "desc": "Configure working hours and shift patterns.",
+                "icon": "fa-hospital",
+                "route": "p/work-in-progress"
+            },
+            {
+                "label": "Logs",
+                "key": "logs",
+                "desc": "Units of measurement mapping and symbols.",
+                "icon": "fa-align-left",
+                "route": "p/work-in-progress"
+            }
+        ]
+    }
+]

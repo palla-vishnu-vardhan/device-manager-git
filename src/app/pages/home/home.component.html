@@ -1,0 +1,46 @@
+<div class="topNavBar">
+    <div class="mLogo">
+        <svg width="100%" height="40" viewBox="0 0 160 40" xmlns="http://www.w3.org/2000/svg">
+            <rect width="160" height="40" fill="#00886d" rx="8" />
+            <text x="0" y="80%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="25"
+                font-family="Arial, sans-serif">CABLECRAFT</text>
+        </svg>
+    </div>
+    <div class="space"></div>
+    <div class="profile">
+        <div class="dropdown-wrapper">
+            <i class="fa-solid fa-circle-user icon" (click)="toggleDropdown()"></i>
+            <div id="dropdownMenu" class="dropdown">
+                <a class="dropdown-item" (click)="logout()">
+                    <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="sidebar" id="main-side-bar">
+    <div class="logo">
+        <ng-container *ngIf="sideBarStateOpened">
+            <i class="fas fa-bars cursor-pointer" (click)="toggleSideBar()"></i>
+        </ng-container>
+        <i class="fas fa-bars cursor-pointer" *ngIf="!sideBarStateOpened" (click)="toggleSideBar()"></i>
+    </div>
+    <ul class="p-0">
+        <li class="nav-item has-children" *ngFor="let menu of menus"
+            [class.active]="isMenuActive(menu.key, menu.children)" (click)="toggleMenu(menu)">
+            <i [class]="'fas ' + menu.icon"></i> {{ menu.label }}
+            <ul class="nav-children" *ngIf="menu.children.length && activeMenu.key === menu.key">
+                <li class="nav-sub-item" *ngFor="let child of menu.children" [class.active]="activeChild.key === child.key"
+                    (click)="selectChild(menu, child); $event.stopPropagation()">
+                    <i [class]="'fas ' + child.icon"></i> {{ child.label }}
+                </li>
+            </ul>
+        </li>
+    </ul> 
+</div>
+<div class="content">
+     <app-breadcrumb [steps]="breadCrumbSteps"></app-breadcrumb>
+    <router-outlet></router-outlet>
+</div>

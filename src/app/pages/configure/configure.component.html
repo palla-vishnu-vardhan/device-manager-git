@@ -1,0 +1,28 @@
+<div class="wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Interface Name</th>
+                <th>Static IP Address</th>
+                <th>Gateway</th>
+                <th>DNS 1</th>
+                <th>DNS 2</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let row of rows; let i = index">
+                <td><input [(ngModel)]="row.interfaceName" /></td>
+                <td><input [disabled]="true" [(ngModel)]="row.staticIp" /></td>
+                <td><input [(ngModel)]="row.gateway" /></td>
+                <td><input [(ngModel)]="row.dns1" /></td>
+                <td><input [(ngModel)]="row.dns2" /></td>
+                <td class="action-btn">
+                    <span (click)="addRow()" ngbTooltip="Add Row"><i class="fas fa-plus mr-10px cursor-pointer"></i></span>
+                    <span (click)="removeRow(i)" ngbTooltip="Remove Row"><i class="fas fa-trash cursor-pointer"></i></span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <button class="btn btn-primary" (click)="saveRow()"><i class="fas fa-save" style="padding-right: 5px;"></i>Save</button>
+</div>
