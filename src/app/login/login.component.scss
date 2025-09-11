@@ -1,0 +1,77 @@
+.login-container {
+  display: flex;
+  height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+
+  .left-panel {
+    width: 50%;
+    background: #fff;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    .brand-logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #0073ff;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #141c44;
+
+      span {
+        font-weight: 300;
+        display: block;
+        margin-top: 0.5rem;
+      }
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      margin-top: 2rem;
+
+      input {
+        padding: 0.8rem;
+        margin-bottom: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 1rem;
+      }
+
+      button {
+        background: #0073ff;
+        color: white;
+        padding: 0.8rem;
+        border: none;
+        border-radius: 5px;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+
+      .forgot-password {
+        margin-top: 1rem;
+        color: #0073ff;
+        font-size: 0.9rem;
+        text-align: left;
+        text-decoration: none;
+      }
+    }
+  }
+
+  .right-panel {
+    width: 50%;
+    background: linear-gradient(to bottom right, #5b4df7, #00d2ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      height: 100%;
+      max-width: -webkit-fill-available
+    }
+  }
+}
