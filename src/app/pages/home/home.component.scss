@@ -1,0 +1,63 @@
+.mLogo {
+    flex: 0 0 30%;
+}
+
+.space {
+    flex: 0 0 65%;
+}
+
+.profile {
+    flex: 0 0 5%;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.icon {
+    cursor: pointer;
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--text-on-primary);
+    display: inline-block;
+    border-radius: 4px;
+    user-select: none;
+}
+
+.dropdown-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown {
+    cursor: pointer;
+    display: none;
+    position: absolute;
+    right: 0.2em;
+    background-color: white;
+    border: 1px solid #ccc;
+    margin-top: 5px;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    min-width: 7.5em;
+    z-index: 100;
+}
+
+.dropdown a {
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+}
+
+.dropdown a:hover {
+    background-color: #f0f0f0;
+}
+
+.dropdown-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    text-decoration: none;
+    color: #000;
+}

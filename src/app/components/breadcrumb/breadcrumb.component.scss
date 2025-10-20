@@ -1,0 +1,70 @@
+/* ===== Progress Steps / Breadcrumb ===== */
+.checkout-steps {
+  --step-color: #3205c1;         
+  --step-color-muted: #3205c1;   
+  --step-color-active: #789df6;  
+  --gap-x: 18px;                 
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+}
+
+.checkout-steps ol {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: var(--gap-x);
+  color: var(--step-color);
+  font-size: 18px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Chevrons between items */
+.checkout-steps li {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* The chevron itself */
+.checkout-steps li:not(:last-child)::after {
+  content: "›";
+  /* Slightly larger + lighter than text */
+  margin-left: var(--gap-x);
+  color: var(--step-color-muted);
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* Past steps are links with an underline */
+.checkout-steps a {
+  color: var(--step-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+.checkout-steps a:hover,
+.checkout-steps a:focus-visible {
+  color: var(--step-color-active);
+}
+
+/* Current step (no underline, bold/darker) */
+.checkout-steps [aria-current="step"] > span {
+  font-weight: 700;
+  color: var(--step-color-active);
+  text-decoration: none;
+}
+
+/* Optional: reduce size on small screens */
+@media (max-width: 420px) {
+  .checkout-steps ol { font-size: 16px; gap: 14px; }
+  .checkout-steps li:not(:last-child)::after { margin-left: 14px; }
+}
+
+/* High-contrast / accessibility tweak for forced-colors mode */
+@media (forced-colors: active) {
+  .checkout-steps a { text-decoration: underline; }
+  .checkout-steps [aria-current="step"] > span { font-weight: 700; }
+}

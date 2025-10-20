@@ -1,0 +1,9 @@
+<nav class="checkout-steps" id="breadcrumb-stepper" aria-label="Progress">
+  <ol>
+    <li *ngFor="let item of steps">
+      <a (click)="navigateTo(item.url)" [attr.aria-current]="item?.current ? 'step' : undefined">
+        <span>{{ item.label }}</span>
+      </a>
+    </li>
+  </ol>
+</nav>

@@ -1,0 +1,257 @@
+<div class="instrument-container">
+    <div class="instrument-grid">
+        <div class="left-panel">
+            <h3><strong>AVAILABLITY</strong> </h3>
+            <div class="text-align-center">
+                <p>Please configure some assets to view</p>
+            </div>
+            <div *ngIf="assets.length">
+                <div *ngFor="let instrument of assets; let ind = index" class="instrument-row">
+                    <div class="indicator" [ngbTooltip]="getIndicatorTooltip(instrument)" [style.background-color]="getIndicatorColor(instrument)"></div>
+                    <span class="ml-15px">{{ instrument.sourceName || instrument.protocolName }}</span>
+                    <div>
+                        <button (click)="checkConnectivity(instrument.sourceName || instrument.protocolName)">C</button>
+                        <button (click)="editInstrument(instrument, ind)">E</button>
+                        <button (click)="deleteInstrument(instrument.sourceName || instrument.protocolName)">D</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="right-panel">
+            <div class="d-flex justify-content-space-between">
+                <button class="btn-primary" [disabled]="showForm" (click)="toggleForm()">Add Source</button>
+                <button class="btn-primary" [disabled]="showForm" (click)="toggleProtocolForm()">Add Protocol</button>
+            </div>
+
+            <div *ngIf="showForm" class="form-box">
+                <form class="config-form" (ngSubmit)="saveInstrument()">
+                    <div class="accordion" role="tablist">
+
+                        <!-- Panel 1 -->
+                        <section class="accordion-item" [class.open]="currentStep===1">
+                            <header class="accordion-header" role="button" tabindex="0"
+                                [attr.aria-expanded]="currentStep===1" (click)="goTo(1)" (keydown.enter)="goTo(1)">
+                                <span>General Info</span>
+                                <i class="chev"></i>
+                            </header>
+
+                            <div class="accordion-body">
+                                <div class="flex-flow-column">
+                                    <label class="field-label">Source Name</label>
+                                    <input type="text" placeholder="Enter Source Name"
+                                        [(ngModel)]="instrumentObj.sourceName" name="sourceName" required>
+
+                                    <label class="field-label">Communication Type</label>
+                                    <ng-select [items]="['RTU','TCP']" bindLabel="label" bindValue="value"
+                                        [(ngModel)]="instrumentObj.communicationType" name="communicationType"
+                                        placeholder="Select Type" required>
+                                    </ng-select>
+
+                                    <label class="field-label">Source</label>
+                                    <ng-select [items]="['Fuji ZRE','Themo 48i']" [(ngModel)]="instrumentObj.source"
+                                        name="source" placeholder="Select Source" required>
+                                    </ng-select>
+
+                                    <button type="button" class="btn" (click)="nextStep()">Next</button>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Panel 2 -->
+                        <section class="accordion-item" [class.open]="currentStep===2" [class.locked]="currentStep<2">
+                            <header class="accordion-header" role="button" tabindex="0"
+                                [attr.aria-expanded]="currentStep===2" (click)="goTo(2)" (keydown.enter)="goTo(2)">
+                                <span>Polling</span>
+                                <i class="chev"></i>
+                            </header>
+
+                            <div class="accordion-body">
+                                <div class="flex-flow-column">
+                                    <label class="field-label">Polling Frequency</label>
+                                    <ng-select [items]="['Minutes','Seconds']" [(ngModel)]="instrumentObj.pollingFreqType"
+                                        name="pollingFreqType" placeholder="Select Frequency Type" required>
+                                    </ng-select>
+
+                                    <label class="field-label">Polling Value</label>
+                                    <input type="number" min="1" [(ngModel)]="instrumentObj.pollingValue"
+                                        name="pollingValue" placeholder="Enter Polling Value" required>
+
+                                    <button type="button" class="btn" (click)="nextStep()">Next</button>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Panel 3 -->
+                        <section class="accordion-item" [class.open]="currentStep===3" [class.locked]="currentStep<3">
+                            <header class="accordion-header" role="button" tabindex="0"
+                                [attr.aria-expanded]="currentStep===3" (click)="goTo(3)" (keydown.enter)="goTo(3)">
+                                <span>Connection</span>
+                                <i class="chev"></i>
+                            </header>
+
+                            <div class="accordion-body">
+                                <div class="flex-flow-column">
+                                    <!-- RTU -->
+                                    <ng-container *ngIf="instrumentObj.communicationType==='RTU'">
+                                        <label class="field-label">COM Port</label>
+                                        <input type="text" placeholder="Enter COM Port"
+                                            [(ngModel)]="instrumentObj.comPort" name="comPort" required>
+
+                                        <label class="field-label">Baud Rate</label>
+                                        <ng-select [items]="['2400','4800','9600','19200']"
+                                            placeholder="Select Baud Rate" [(ngModel)]="instrumentObj.baudRate"
+                                            name="baudRate" required>
+                                        </ng-select>
+
+                                        <label class="field-label">Stop Bits</label>
+                                        <ng-select [items]="['0','1']" [(ngModel)]="instrumentObj.stopBits"
+                                            name="stopBits" placeholder="Select Stop Bits" required></ng-select>
+
+                                        <label class="field-label">Byte Size</label>
+                                        <ng-select [items]="['7','8']" [(ngModel)]="instrumentObj.byteSize"
+                                            name="byteSize" placeholder="Select Byte Size" required></ng-select>
+
+                                        <label class="field-label">Parity</label>
+                                        <ng-select [items]="['ODD','EVEN','None']" [(ngModel)]="instrumentObj.parity"
+                                            placeholder="Select Parity" name="parity" required></ng-select>
+
+                                        <label class="field-label">Timeout (seconds)</label>
+                                        <input type="number" min="1" [(ngModel)]="instrumentObj.timeout" name="timeout"
+                                            placeholder="Enter Timeout" required>
+                                    </ng-container>
+
+                                    <!-- TCP -->
+                                    <ng-container *ngIf="instrumentObj.communicationType==='TCP'">
+                                        <label class="field-label">Host</label>
+                                        <input type="text" [(ngModel)]="instrumentObj.host" name="host" required
+                                            placeholder="Enter Host">
+
+                                        <label class="field-label">Port</label>
+                                        <input type="number" min="1" [(ngModel)]="instrumentObj.port" name="port" required
+                                            placeholder="Enter Port">
+                                    </ng-container>
+
+                                    <button type="submit" class="btn primary">Save</button>
+                                </div>
+                            </div>
+                        </section>
+
+                    </div>
+                </form>
+            </div>
+            <div *ngIf="showProtocolForm" class="form-box">
+                <form class="config-form" (ngSubmit)="saveInstrument()">
+                    <div class="accordion" role="tablist">
+
+                        <!-- Panel 1 -->
+                        <section class="accordion-item" [class.open]="currentStep===1">
+                            <header class="accordion-header" role="button" tabindex="0"
+                                [attr.aria-expanded]="currentStep===1" (click)="goTo(1)" (keydown.enter)="goTo(1)">
+                                <span>General Info</span>
+                                <i class="chev"></i>
+                            </header>
+
+                            <div class="accordion-body">
+                                <div class="flex-flow-column">
+                                    <label class="field-label">Protocol Name</label>
+                                    <input type="text" placeholder="Enter Protocol Name"
+                                        [(ngModel)]="protocolObj.protocolName" name="protocolName" required>
+
+                                    <label class="field-label">Communication Type</label>
+                                    <ng-select [items]="['RTU','TCP', 'OPC']" bindLabel="label" bindValue="value"
+                                        [(ngModel)]="protocolObj.communicationType" name="communicationType"
+                                        placeholder="Select Type" required>
+                                    </ng-select>
+
+                                    <label class="field-label">Protocol Selection</label>
+                                    <ng-select [items]="['Fuji ZRE','Themo 48i']"
+                                        [(ngModel)]="protocolObj.protocolSelection" name="protocolSelection"
+                                        placeholder="Select Protocol" required>
+                                    </ng-select>
+
+                                    <button type="button" class="btn" (click)="nextStep()">Next</button>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Panel 2 -->
+                        <section class="accordion-item" [class.open]="currentStep===2" [class.locked]="currentStep<2">
+                            <header class="accordion-header" role="button" tabindex="0"
+                                [attr.aria-expanded]="currentStep===2" (click)="goTo(2)" (keydown.enter)="goTo(2)">
+                                <span>Polling</span>
+                                <i class="chev"></i>
+                            </header>
+
+                            <div class="accordion-body">
+                                <div class="flex-flow-column">
+                                    <label class="field-label">Polling Frequency</label>
+                                    <ng-select [items]="['Minutes','Seconds']" [(ngModel)]="protocolObj.pollingFreqType"
+                                        name="pollingFreqType" placeholder="Select Frequency Type" required>
+                                    </ng-select>
+
+                                    <label class="field-label">Polling Value</label>
+                                    <input type="number" min="1" [(ngModel)]="protocolObj.pollingValue"
+                                        name="pollingValue" placeholder="Enter Polling Value" required>
+
+                                    <button type="button" class="btn" (click)="nextStep()">Next</button>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Panel 3 -->
+                        <section class="accordion-item" [class.open]="currentStep===3" [class.locked]="currentStep<3">
+                            <header class="accordion-header" role="button" tabindex="0"
+                                [attr.aria-expanded]="currentStep===3" (click)="goTo(3)" (keydown.enter)="goTo(3)">
+                                <span>Connection</span>
+                                <i class="chev"></i>
+                            </header>
+
+                            <div class="accordion-body">
+                                <div class="flex-flow-column">
+                                    <!-- RTU -->
+                                    <ng-container *ngIf="protocolObj.communicationType==='RTU'">
+                                        <label class="field-label">Start Total</label>
+                                        <input type="text" placeholder="Enter Start Total"
+                                            [(ngModel)]="protocolObj.modbusSettings.startTotal" name="startTotal"
+                                            required>
+
+                                        <label class="field-label">Register Details</label>
+                                        <ng-select [items]="['2400','4800','9600','19200']"
+                                            placeholder="Select Register Details"
+                                            [(ngModel)]="protocolObj.modbusSettings.registerDetails"
+                                            name="registerDetails" required>
+                                        </ng-select>
+                                    </ng-container>
+
+                                    <!-- TCP -->
+                                    <ng-container *ngIf="protocolObj.communicationType==='TCP'">
+                                        <label class="field-label">Higher</label>
+                                        <input type="text" [(ngModel)]="protocolObj.analogDetails.highValue"
+                                            name="higher" required placeholder="Enter Higher">
+                                        <label class="field-label">Lower</label>
+                                        <input type="number" min="1" [(ngModel)]="protocolObj.analogDetails.lowValue"
+                                            name="lower" required placeholder="Enter Lower">
+                                        <label class="field-label">Source Min</label>
+                                        <input type="number" min="1" [(ngModel)]="protocolObj.analogDetails.sourceMin"
+                                            name="sourceMin" required placeholder="Enter Source Min">
+                                        <label class="field-label">Source Max</label>
+                                        <input type="number" min="1" [(ngModel)]="protocolObj.analogDetails.sourceMax"
+                                            name="sourceMax" required placeholder="Enter Source Max">
+                                    </ng-container>
+                                    <ng-container *ngIf="protocolObj.communicationType==='OPC'">
+                                        <label class="field-label">Register Details</label>
+                                        <input type="text" [(ngModel)]="protocolObj.opc.registerDetails"
+                                            name="registerDetails" required placeholder="Enter Register Details">
+                                    </ng-container>
+
+                                    <button type="submit" class="btn primary">Save</button>
+                                </div>
+                            </div>
+                        </section>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

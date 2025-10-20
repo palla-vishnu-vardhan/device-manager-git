@@ -1,0 +1,42 @@
+.wrap {
+    padding: 16px;
+    background: #ffffff;
+    color: #000000;
+    border-radius: 7px;
+    margin-top: 20px;
+    border: 1px solid #000;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+}
+
+th,
+td {
+    padding: 8px;
+    border: 1px solid #444;
+}
+
+input {
+    width: 100%;
+    padding: 4px 6px;
+}
+
+button {
+    margin-right: 6px;
+    padding: 4px 10px;
+}
+
+.debug {
+    margin-top: 10px;
+    background: #f9f9f9;
+    padding: 8px;
+    border-radius: 6px;
+}
+
+.action-btn {
+    align-content: center;
+    text-align: center;
+}

@@ -1,0 +1,41 @@
+<div class="topNavBar">
+    <div class="d-flex justify-content-between align-items-center w-100 px-3">
+        <div class="logoName">CABLECRAFT</div>
+        <div class="dropdown-wrapper">
+            <i class="fa-solid fa-circle-user icon" (click)="toggleDropdown()"></i>
+            <div id="dropdownMenu" class="dropdown">
+                <a class="dropdown-item" (click)="logout()">
+                    <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="sidebar" id="main-side-bar" *ngIf="!_routes.url.includes('p/home')">
+    <div class="logo">
+        <ng-container *ngIf="sideBarStateOpened">
+            <i class="fas fa-bars cursor-pointer" (click)="toggleSideBar()"></i>
+        </ng-container>
+        <i class="fas fa-bars cursor-pointer" *ngIf="!sideBarStateOpened" (click)="toggleSideBar()"></i>
+    </div>
+    <ul class="p-0">
+        <li class="nav-item has-children" *ngFor="let menu of menus"
+            [class.active]="isMenuActive(menu.key, menu.children)" (click)="toggleMenu(menu)">
+            <i [class]="'fas ' + menu.icon"></i> {{ menu.label }}
+            <ul class="nav-children" *ngIf="menu.children.length && activeMenu.key === menu.key">
+                <li class="nav-sub-item" *ngFor="let child of menu.children"
+                    [class.active]="activeChild.key === child.key"
+                    (click)="selectChild(menu, child); $event.stopPropagation()">
+                    <i [class]="'fas ' + child.icon"></i> {{ child.label }}
+                </li>
+            </ul>
+        </li>
+    </ul>
+</div>
+<div [ngClass]="{'content': !_routes.url.includes('p/home')}">
+    <ng-container *ngIf="!_routes.url.includes('p/home')">
+        <app-breadcrumb [steps]="breadCrumbSteps"></app-breadcrumb>
+    </ng-container>
+    <router-outlet></router-outlet>
+</div>
